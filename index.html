@@ -1,1 +1,91 @@
-test
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>进位制转换演示器</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#182443;background:#f5f7fc;font:15px/1.6 "Segoe UI","PingFang SC","Microsoft Yahei",sans-serif;--blue:#305de7;--line:#e3e8f3;--muted:#64728d}main{width:min(1090px,93%);margin:auto;min-height:100dvh;display:flex;flex-direction:column}header,.flex,button,.controls,nav{display:flex;align-items:center;gap:10px}header{padding:29px 0 22px}h1,h2,p{margin:0}h1{font-size:26px;letter-spacing:1px}h2{font-size:19px}svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8}#logo{width:39px;height:39px}button,input,select{font:inherit;color:inherit;background:white;border:1px solid #d9e0ef;border-radius:10px;height:45px;padding:0 14px;min-width:0}button,select{cursor:pointer}button{justify-content:center;gap:7px;font-weight:550;white-space:nowrap}button:hover:enabled{border-color:var(--blue);color:var(--blue);background:#f4f7ff}button:disabled{opacity:.4;cursor:default}button.primary{background:var(--blue);border-color:var(--blue);color:white}button.primary:hover{background:#224ac7;color:white}button.flat{background:none;border-color:transparent;color:var(--muted);padding:0 5px}#help,.controls{margin-left:auto}section{background:white;border-radius:19px;border:1px solid var(--line);box-shadow:0 5px 19px #233c7906;padding:25px 29px;margin-bottom:20px}form{display:grid;grid-template-columns:1fr 44px 1fr 1.55fr 148px;align-items:end;gap:16px}label{display:grid;gap:7px;font-size:14px;color:#536280;font-weight:550;min-width:0}select,input{width:100%;font-size:16px;color:#192846;font-weight:500}input{font:600 19px monospace}#swap{border-radius:50%;color:var(--blue);background:#f1f5ff;border:none;height:42px}#error{color:#bd3248;margin-top:8px}#error:empty{display:none}.banner{margin-top:23px;background:linear-gradient(110deg,#f0f5ff,#e6eeff);border-radius:13px;position:relative;padding:18px 24px;overflow:hidden;min-height:122px;display:flex;flex-direction:column;justify-content:center}.banner small{font-size:14px;color:#516695;font-weight:550}.art{position:absolute;right:0;top:0;height:100%;width:265px;stroke:none}.answer{position:relative;max-width:calc(100% - 215px);font:700 36px/1.35 ui-monospace,Consolas,monospace;gap:19px;margin-top:5px;flex-wrap:wrap;overflow-wrap:anywhere}.answer span{min-width:0}.answer svg{width:32px;height:32px;color:#7892ce}.answer #out{color:#244fda}sub{font-size:.48em;font-weight:500}#copy{height:32px;padding:6px;color:#4b68ac;background:#ffffff99;border-color:#d2dff8;border-radius:8px;font-size:13px}#copy svg{width:17px;height:17px;color:inherit}.controls button{height:36px;font-size:14px;padding:0 12px;border-radius:8px}.controls svg{width:16px}#count{font:14px monospace;color:var(--muted)}.heading>svg{color:var(--blue);width:23px;height:23px}nav{margin:20px 0 15px;flex-wrap:wrap}nav button{font-size:15px;border:0;height:35px;background:#f5f7fb;color:#64728d}nav button.active{background:#eaf0ff;color:#2653df}nav button:only-child{padding:0;background:none;cursor:default;font-size:16px}.work{display:grid;grid-template-columns:1.6fr 1fr;gap:26px}.table{overflow:auto;border-radius:12px;border:1px solid var(--line);max-height:415px;align-self:start}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:center;font:16px/1.4 ui-monospace,Consolas,monospace}th{font:500 14px/39px "PingFang SC",sans-serif;background:#f6f8fc;color:#66748e;position:sticky;top:0}td{border-top:1px solid #edf0f6;padding:9px 12px}td:first-child{color:#8490a9;font-size:13px;width:15%}td:last-child{font-weight:700;color:var(--blue)}tr.current{background:#eef4ff}aside{border-radius:12px;background:#f7f9fe;padding:21px;min-width:0;overflow-wrap:anywhere}aside strong{font-size:16px}aside p{color:#566682;margin:9px 0;font-size:14px}.chips{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}.chips b{background:#fff;border:1px solid #cfdbfc;border-radius:7px;color:#2853dc;font:600 19px/37px monospace;min-width:33px;text-align:center;padding:0 4px}.chips b.new{background:#305de7;color:white}#conclusion{border-top:1px solid #dde4f2;padding-top:13px;color:#244fd1;font-weight:600;font-size:17px}footer{margin-top:auto;padding:4px 0 23px;text-align:right;color:#65738e;font-size:13px;line-height:1.9}dialog{width:min(92%,460px);border:0;border-radius:18px;color:inherit;padding:27px}dialog::backdrop{background:#0f1f4455}li{margin:10px 0}dialog button{width:100%}
+@media(max-width:900px){form{grid-template-columns:1fr 42px 1fr;gap:12px}label:last-of-type{grid-column:1/3}.work{grid-template-columns:1fr}.art{width:185px}.answer{max-width:calc(100% - 145px)}.heading{flex-wrap:wrap}.work{gap:15px}}
+@media(max-width:650px){main{width:94%}header{padding:19px 2px 15px;gap:7px}h1{font-size:clamp(17px,5vw,22px);letter-spacing:0}#logo{width:30px;height:30px}#help{font-size:12px;gap:4px;padding:0;height:34px}section{padding:16px 13px;border-radius:15px;margin-bottom:13px}form{gap:11px 7px;grid-template-columns:1fr 36px 1fr}select{padding:0 4px;font-size:14px}#swap{height:36px;margin-bottom:4px}label{font-size:13px;gap:5px}.banner{padding:13px;margin-top:15px;min-height:100px}.art{display:none}.answer{max-width:100%;font-size:clamp(22px,6.4vw,30px);gap:7px}.answer svg{width:24px}.controls{width:100%;gap:5px;justify-content:space-between}.controls button{padding:0 7px;font-size:13px;gap:3px}#count{font-size:12px}nav{margin:12px 0 8px;gap:5px}nav button{padding:0 7px;font-size:13px}th{font-size:12px}td{padding:9px 5px;font-size:14px}aside{padding:14px}footer{font-size:min(3.05vw,13px);letter-spacing:-.025em}h2{font-size:17px}}
+</style>
+<main>
+<header><svg id="logo" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#305de7" stroke="none"/><path d="M9 15 20 9l11 6-11 6zM9 20l11 6 11-6M9 25l11 6 11-6" stroke="white" stroke-width="2.4"/></svg><h1>进位制转换演示器</h1><button class="flat" id="help"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/></svg>使用说明</button></header>
+<section>
+<form><label>原进制<select id="src"></select></label><button type="button" title="交换进制和数值" id="swap"><svg viewBox="0 0 24 24"><path d="M3 8h17l-4-4M21 16H4l4 4"/></svg></button><label>目标进制<select id="dst"></select></label><label>输入数值<input id="num" value="45" autocomplete="off" spellcheck="false" placeholder="请输入数值"></label><button class="primary">开始转换<svg viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></form><div id="error" role="alert"></div>
+<div class="banner" id="result">
+<svg class="art" viewBox="0 0 265 122"><defs><pattern id="grid" width="54" height="30" patternUnits="userSpaceOnUse"><path d="M0 0l54 30m0-30L0 30" stroke="#ceddfc" stroke-width=".8"/></pattern><g id="cube"><path fill="#92b1ff" d="M0 0l29-16L58 0 29 16Z"/><path fill="#547fee" d="M0 0v32l29 16V16Z"/><path fill="#2f5ade" d="M29 16v32l29-16V0Z"/></g></defs><rect width="265" height="122" fill="url(#grid)"/><g stroke="white" stroke-width="1.1"><use href="#cube" x="104" y="40"/><use href="#cube" x="134" y="57"/><use href="#cube" x="74" y="57"/><use href="#cube" x="104" y="74"/><use href="#cube" x="104" y="23"/></g><g fill="white" font-family="monospace" font-weight="bold" font-size="21"><text transform="translate(112 49) skewY(28)">1</text><text transform="translate(142 59) skewY(-28)">0</text><text transform="translate(82 83) skewY(28)">0</text><text transform="translate(171 93) skewY(-28)">1</text></g><use href="#cube" transform="translate(208 29) scale(.42)" opacity=".5"/><use href="#cube" transform="translate(34 80) scale(.3)" opacity=".5"/></svg>
+<small>转换结果</small><div class="answer flex" aria-live="polite"><span id="orig"></span><svg viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></svg><span id="out"></span><button id="copy" title="复制结果" aria-label="复制结果"></button></div></div>
+</section>
+<section id="steps"><div class="flex heading"><svg viewBox="0 0 24 24"><path d="M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1" stroke-width="2.5"/></svg><h2>转换步骤</h2><div class="controls"><span id="count"></span><button id="prev">上一步</button><button class="primary" id="play"></button><button id="next">下一步</button></div></div>
+<nav></nav><div class="work"><div class="table"><table><thead></thead><tbody></tbody></table></div><aside><strong id="method"></strong><p id="hint"></p><div class="chips"></div><div id="conclusion"></div></aside></div></section>
+<footer>组长：范政昊<br>组员：王晶晶、谢佳宇、王文力、杜子莹、何宗翼（名字不分先后）</footer>
+</main>
+<dialog><h2>使用说明</h2><ol><li>选择 2 至 36 进制，输入正数、负数或零，点击“开始转换”。字母 A 至 Z 表示 10 至 35，大小写均可。小数点用英文句点，最多输入 64 位数字。</li><li>先按位权展开，再对整数除基取余、对小数乘基取整。点击方法名称可以切换阶段。</li><li>默认展示各阶段的完整计算。点击“播放”从头演示，或用“上一步”和“下一步”逐行查看。手机上可左右滑动查看长算式。</li><li>结果中的下标表示进制。小数最多显示 24 位，省略号表示后续仍有数字。截断结果无法直接交换进制。</li></ol><button class="primary" onclick="this.parentNode.close()">知道了</button></dialog>
+<script>
+const $=s=>document.querySelector(s),[src,dst]=document.querySelectorAll('select'),num=$('#num'),digits='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ',names={2:'二进制',8:'八进制',10:'十进制',16:'十六进制'}
+for(let b of [2,8,10,16,...Array.from({length:35},(_,i)=>i+2).filter(i=>!names[i])])for(let s of [src,dst])s.add(new Option(names[b]?names[b]+' ('+b+')':b+' 进制',b))
+src.value=10;dst.value=2
+const icon='<svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>'
+$('#copy').innerHTML=icon
+$('#help').onclick=()=>$('dialog').showModal()
+let fresh=true,phases=[],pos,total,timer,answer='',valid=false
+const fmt=(n,d)=>n%d===0n?String(n/d):n+'/'+d
+function stop(){clearInterval(timer);timer=null}
+function clearView(msg=''){stop();valid=false;$('#error').textContent=msg;$('#result').style.display=$('#steps').style.display='none'}
+function convert(){
+ clearView()
+ let a=+src.value,b=+dst.value,A=BigInt(a),B=BigInt(b),raw=num.value.trim().toUpperCase(),u=raw.replace(/^[+-]/,''),str=u.replace('.','')
+ if(!str||!/^\w*\.?\w*$/.test(u)||[...str].some(c=>digits.indexOf(c)<0||digits.indexOf(c)>=a))return clearView('请用 '+a+' 进制的有效数字输入数值（'+digits.slice(0,a)+'），可带正负号和小数点。')
+ if(str.length>64)return clearView('最多支持 64 位数字。')
+ let [i,f='']=u.split('.'),d=A**BigInt(f.length),n=0n,rows=[]
+ for(let [j,c] of [...str].entries()){
+ let v=digits.indexOf(c),exp=i.length-j-1,p=A**BigInt(str.length-j-1),m=BigInt(v)*p;n+=m
+ rows.push([(v>9?c+' ('+v+')':v)+' × '+a+'<sup>'+exp+'</sup>',fmt(m,d),fmt(n,d)])}
+ let sign=raw.startsWith('-')&&n?'-':'',whole=n/d,r=n%d,w=whole.toString(b).toUpperCase(),frac=''
+ phases=[]
+ function add(name,head,title,hint,rows,end){phases.push({name,head,title,hint,rows,end,start:phases.reduce((s,p)=>s+p.rows.length,0)})}
+ if(a!==10||a===b)add('按权展开',['数位 × 位权','位值','累计和'],'各位相加','个位的指数是 0，向左每位加 1，向右每位减 1。把各位数字乘以对应位权，再求和。',rows,'十进制绝对值 = '+fmt(n,d))
+ if(b!==10&&a!==b){
+ rows=[]
+ do{let rem=whole%B;rows.push([whole+' ÷ '+b,String(whole/B),String(rem),digits[Number(rem)]]);whole/=B}while(whole)
+ add('除基取余',['除法算式','商','余数'],'↑  从下往上读余数','用整数部分除以 '+b+'，再用商继续除，直到商为 0。最先得到的余数是最低位。'+(b>10?' 10 及以上的余数用字母表示。':''),rows,'整数部分 = '+w)
+ }
+ if(a===b){frac=f.replace(/0+$/,'')}
+ else if(r){
+ rows=[]
+ while(r&&frac.length<24){
+ let x=r*B,k=x/d;rows.push([fmt(r,d)+' × '+b,fmt(x%d,d),String(k),digits[Number(k)]]);frac+=digits[Number(k)];r=x%d}
+ if(r)frac+='…'
+ add('乘基取整',['乘法算式','剩余小数','整数位'],'↓  从上往下读整数位','每次将剩余小数乘以 '+b+'，取出整数位，再用小数部分继续计算。'+(r?' 已截取前 24 位，未四舍五入。':''),rows,'小数部分 = 0.'+frac)
+ }
+ answer=sign+w+(frac?'.'+frac:'')
+ $('#orig').innerHTML=raw+'<sub>'+a+'</sub>';$('#out').innerHTML=answer+'<sub>'+b+'</sub>'
+ $('#result').style.display='';$('#steps').style.display='';valid=true
+ total=phases.reduce((s,p)=>s+p.rows.length,0);fresh=true;pos=phases[0].rows.length;render()
+}
+function render(){
+ let p=phases.findLast(t=>pos>t.start),j=pos-p.start,done=j===p.rows.length
+ $('nav').innerHTML=phases.map((t,k)=>'<button class="'+(t===p?'active':'')+'">'+(phases.length>1?(k+1)+'. ':'')+t.name+'</button>').join('')
+ document.querySelectorAll('nav button').forEach((el,k)=>el.onclick=()=>go(phases[k].start+phases[k].rows.length))
+ $('thead').innerHTML='<tr>'+['步骤',...p.head].map(h=>'<th>'+h+'</th>').join('')+'</tr>'
+ let list=p.rows.slice(0,j)
+ $('tbody').innerHTML=list.map(([x,y,z,c],k)=>'<tr class="'+(k===j-1&&(!done||timer)?'current':'')+'"><td>'+(k+1)+'</td><td>'+x+'</td><td>'+y+'</td><td>'+z+(c&&c!==z?' → '+c:'')+'</td></tr>').join('')
+ $('.table').scrollTop=timer||!done?$('.table').scrollHeight:0
+ $('#method').textContent=p.title;$('#hint').textContent=(answer.startsWith('-')?'先算绝对值，最后加负号。':'')+p.hint
+ let chips=list.map(row=>row[3]).filter(Boolean)
+ if(p.name==='除基取余')chips.reverse()
+ $('.chips').innerHTML=chips.map((v,k)=>'<b class="'+(!done&&k===(p.name==='除基取余'?0:j-1)?'new':'')+'">'+v+'</b>').join('')
+ $('#conclusion').textContent=done?p.end:chips.length?'已得到 '+j+' 位':'当前累计和 = '+list.at(-1)[2]
+ $('#count').textContent=pos+' / '+total
+ $('#prev').disabled=pos===1;$('#next').disabled=pos===total
+ $('#play').innerHTML='<svg viewBox="0 0 24 24" fill="currentColor" style="fill:currentColor"><path d="'+(timer?'M6 4h3v16H6zM15 4h3v16h-3z':'M6 4l13 8-13 8z')+'"/></svg>'+(timer?'暂停':'播放')
+}
+function go(k){fresh=false;stop();pos=k;render()}
+$('#prev').onclick=()=>go(pos-1);$('#next').onclick=()=>go(pos+1)
+$('#play').onclick=()=>{if(timer)return go(pos);if(pos===total||fresh)pos=1;fresh=false
+ timer=setInterval(()=>{if(pos<total)pos++;if(pos===total)stop();render()},1450);render()}
+$('form').onsubmit=e=>{e.preventDefault();convert()}
+num.oninput=()=>clearView();src.onchange=dst.onchange=convert
+$('#swap').onclick=()=>{if(valid){if(answer.includes('…')||answer.replace(/[-.]/g,'').length>64){$('#error').textContent='结果被截断或超过 64 位，无法直接交换。请手动选择进制并输入数值。';return}num.value=answer;}[src.value,dst.value]=[dst.value,src.value];convert()}
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(answer);$('#copy').textContent='已复制';setTimeout(()=>$('#copy').innerHTML=icon,1400)}catch{let r=document.createRange();r.selectNodeContents($('#out').firstChild);getSelection().removeAllRanges();getSelection().addRange(r)}}
+convert()
+</script></html>
