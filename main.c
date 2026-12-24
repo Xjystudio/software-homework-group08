@@ -4,6 +4,7 @@
 #include <ctype.h>
 
 #define INPUT_SIZE 256
+#define FRACTION_LIMIT 24
 /* 最长的整数结果是二进制，预留一位存放字符串结束符。 */
 #define RESULT_SIZE (sizeof(unsigned long long) * CHAR_BIT + 1)
 
@@ -97,6 +98,10 @@ void show_expansion(char text[], int base)
     unsigned long long total = 0, next;
 
     printf("\n第一阶段：%d 进制转十进制（按位权展开）\n", base);
+    if (len == 0) {
+        puts("整数部分省略，按十进制 0 处理。");
+        return;
+    }
     printf("位权展开式：");
     for (i = 0; i < len; i++) {
         if (i > 0)
@@ -142,38 +147,134 @@ void convert_integer(unsigned long long value, int base, char result[])
     puts("将余数从下往上读。");
 }
 
-/* 处理符号、检查数值并完成一次转换。 */
+/* 检查小数位，同时把小写字母改为大写，去掉末尾的零。 */
+int prepare_fraction(char fraction[], int base)
+{
+    int i, digit, len = (int)strlen(fraction);
+    for (i = 0; i < len; i++) {
+        digit = digit_value(fraction[i]);
+        if (digit < 0 || digit >= base)
+            return 0;
+        fraction[i] = DIGITS[digit];
+    }
+    while (len > 0 && fraction[len - 1] == '0') {
+        len--;
+        fraction[len] = '\0';
+    }
+    return 1;
+}
+
+/* 展示小数部分的负指数位权。每一项都是一个精确的分数。 */
+void show_fraction_expansion(char fraction[], int base)
+{
+    int i, digit;
+    if (fraction[0] == '\0')
+        return;
+    puts("\n小数位权展开（以下各项相加即为小数的十进制值）：");
+    for (i = 0; fraction[i] != '\0'; i++) {
+        digit = digit_value(fraction[i]);
+        printf("第 %d 步：%d × %d^(-%d) = %d/%d^%d\n",
+               i + 1, digit, base, i + 1, digit, base, i + 1);
+    }
+}
+
+/* 检查小数各位是否都为 0。 */
+int fraction_is_zero(char fraction[])
+{
+    int i;
+    for (i = 0; fraction[i] != '\0'; i++) {
+        if (fraction[i] != '0')
+            return 0;
+    }
+    return 1;
+}
+
+/* 乘基取整：用竖式乘法，从最右边小数位向左进位。
+   最后留下的进位就是目标进制的下一位，剩余小数保存在原数组中。
+   例如十进制 0.625 × 2：从最右侧小数位向左计算，得到 1 + 0.250。
+   这样只需小整数的乘除，不会产生浮点舍入误差。 */
+void convert_fraction(char fraction[], int source, int target, char result[])
+{
+    int len = (int)strlen(fraction);
+    int count = 0, i, product, carry;
+
+    if (len > 0) {
+        printf("\n%s：乘 %d 取整（小数部分）\n",
+               target == 10 ? "第二阶段" : "第三阶段", target);
+        puts("每次乘目标进制，取出整数位，保留剩余的原进制小数。");
+    }
+    while (count < FRACTION_LIMIT && !fraction_is_zero(fraction)) {
+        printf("第 %d 步：0.%s（%d 进制） × %d = ",
+               count + 1, fraction, source, target);
+        carry = 0;
+        for (i = len - 1; i >= 0; i--) {
+            product = digit_value(fraction[i]) * target + carry;
+            fraction[i] = DIGITS[product % source];
+            carry = product / source;
+        }
+        result[count] = DIGITS[carry];
+        count++;
+        printf("%d + 0.%s（%d 进制），取 %c\n",
+               carry, fraction, source, DIGITS[carry]);
+    }
+    result[count] = '\0';
+    if (count > 0)
+        puts("将整数位从上往下读。");
+}
+
+/* 拆分整数和小数，检查数值并完成一次转换。 */
 int convert_number(char text[], int source, int target)
 {
-    char result[RESULT_SIZE];
-    char *number;
-    unsigned long long value;
-    int negative, status;
+    char result[RESULT_SIZE], fraction_result[INPUT_SIZE];
+    char *number, *fraction;
+    unsigned long long value = 0;
+    int negative, status = 1;
 
     trim(text);
     number = text;
     negative = (number[0] == '-');
     if (number[0] == '+' || number[0] == '-')
         number++;
-    status = parse_integer(number, source, &value);
-    if (status == 0) {
+
+    /* 用字符串结束符把小数点两边拆成两个字符串。 */
+    fraction = strchr(number, '.');
+    if (fraction != NULL) {
+        *fraction = '\0';
+        fraction++;
+    } else {
+        fraction = number + strlen(number);
+    }
+    if (number[0] == '\0' && fraction[0] == '\0') {
+        puts("错误：数值不能为空。");
+        return 0;
+    }
+    if (number[0] != '\0')
+        status = parse_integer(number, source, &value);
+    if (status == 0 || !prepare_fraction(fraction, source)) {
         puts("错误：空数值或含有原进制不允许的数字。");
         return 0;
     }
     if (status == -1) {
-        puts("错误：数值超出无符号整数范围。");
+        puts("错误：整数部分超出无符号整数范围。");
         return 0;
     }
-    if (value == 0)
+    if (value == 0 && fraction[0] == '\0')
         negative = 0;
     if (negative)
         puts("负数：先转换绝对值，最后在结果前加负号。");
     show_expansion(number, source);
+    show_fraction_expansion(fraction, source);
     convert_integer(value, target, result);
+    convert_fraction(fraction, source, target, fraction_result);
     printf("转换结果（%d 进制）：", target);
     if (negative)
         putchar('-');
-    puts(result);
+    printf("%s", result);
+    if (fraction_result[0] != '\0')
+        printf(".%s", fraction_result);
+    if (!fraction_is_zero(fraction))
+        printf("...\n小数已保留前 %d 位（直接截断）。", FRACTION_LIMIT);
+    putchar('\n');
     return 1;
 }
 
@@ -182,13 +283,13 @@ int main(void)
     char text[INPUT_SIZE];
     int source, target;
 
-    puts("=== 任意进制整数转换步骤演示器 V4 ===");
+    puts("=== 任意进制转换步骤演示器 V5 ===");
     if (!read_base("请输入原进制（2～36）：", &source) ||
         !read_base("请输入目标进制（2～36）：", &target)) {
         puts("错误：进制必须是 2～36 的整数。");
         return 1;
     }
-    printf("请输入整数（可带正负号）：");
+    printf("请输入数值（可带正负号和小数点）：");
     if (read_line(text) != 1) {
         puts("错误：输入为空、过长或已结束。");
         return 1;
