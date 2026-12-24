@@ -6,6 +6,8 @@
 /* 最长的整数结果是二进制，预留一位存放字符串结束符。 */
 #define RESULT_SIZE (sizeof(unsigned long long) * CHAR_BIT + 1)
 
+const char DIGITS[] = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
 /* 读取一行。返回 1 表示成功，0 表示输入结束，-1 表示输入过长。 */
 int read_line(char text[])
 {
@@ -45,40 +47,59 @@ int parse_decimal(char text[], unsigned long long *value)
     return 1;
 }
 
-/* 除 2 取余：把余数存进数组，最后反向读取。 */
-void convert_binary(unsigned long long value)
+/* 读取目标进制，进制编号必须是 2～36 的十进制整数。 */
+int read_base(char prompt[], int *base)
+{
+    char text[INPUT_SIZE];
+    unsigned long long value;
+    printf("%s", prompt);
+    if (read_line(text) != 1 || !parse_decimal(text, &value) ||
+        value < 2 || value > 36)
+        return 0;
+    *base = (int)value;
+    return 1;
+}
+
+/* 通用除基取余：按照数值查表，将余数转成 0～9、A～Z。 */
+void convert_integer(unsigned long long value, int base, char result[])
 {
     int remainder[RESULT_SIZE];
     unsigned long long quotient;
     int count = 0, i;
 
-    puts("\n除 2 取余步骤：");
+    printf("\n除 %d 取余步骤：\n", base);
     do {
-        quotient = value / 2;
-        remainder[count] = value % 2;
-        printf("第 %d 步：%llu / 2 = %llu，余 %d\n",
-               count + 1, value, quotient, remainder[count]);
+        quotient = value / base;
+        remainder[count] = value % base;
+        printf("第 %d 步：%llu / %d = %llu，余 %d (%c)\n",
+               count + 1, value, base, quotient,
+               remainder[count], DIGITS[remainder[count]]);
         count++;
         value = quotient;
     } while (value != 0);
+    for (i = 0; i < count; i++)
+        result[i] = DIGITS[remainder[count - 1 - i]];
+    result[count] = '\0';
     puts("将余数从下往上读。");
-    printf("转换结果（2 进制）：");
-    for (i = count - 1; i >= 0; i--)
-        printf("%d", remainder[i]);
-    putchar('\n');
 }
 
 int main(void)
 {
-    char text[INPUT_SIZE];
+    char text[INPUT_SIZE], result[RESULT_SIZE];
     unsigned long long value;
+    int target;
 
-    puts("=== 十进制转二进制步骤演示器 V1 ===");
+    puts("=== 十进制转多进制步骤演示器 V2 ===");
+    if (!read_base("请输入目标进制（2～36）：", &target)) {
+        puts("错误：进制必须是 2～36 的整数。");
+        return 1;
+    }
     printf("请输入非负十进制整数：");
     if (read_line(text) != 1 || !parse_decimal(text, &value)) {
         puts("错误：请输入范围内的非负十进制整数。");
         return 1;
     }
-    convert_binary(value);
+    convert_integer(value, target, result);
+    printf("转换结果（%d 进制）：%s\n", target, result);
     return 0;
 }
