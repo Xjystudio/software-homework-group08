@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <limits.h>
+#include <ctype.h>
 
 #define INPUT_SIZE 256
 /* 最长的整数结果是二进制，预留一位存放字符串结束符。 */
@@ -28,6 +29,19 @@ int read_line(char text[])
     return -1;
 }
 
+/* 去掉首尾空白字符，中间的空白仍然属于非法输入。 */
+void trim(char text[])
+{
+    int start = 0, end = (int)strlen(text), i;
+    while (start < end && isspace((unsigned char)text[start]))
+        start++;
+    while (end > start && isspace((unsigned char)text[end - 1]))
+        end--;
+    for (i = 0; start + i < end; i++)
+        text[i] = text[start + i];
+    text[i] = '\0';
+}
+
 /* 把数字字符转换成它代表的数值，非法字符返回 -1。 */
 int digit_value(char ch)
 {
@@ -40,7 +54,7 @@ int digit_value(char ch)
     return -1;
 }
 
-/* 将任意原进制的整数转为十进制值。 */
+/* 转换整数。返回 1 表示成功，0 表示非法数位，-1 表示溢出。 */
 int parse_integer(char text[], int base, unsigned long long *value)
 {
     int i, digit;
@@ -53,23 +67,27 @@ int parse_integer(char text[], int base, unsigned long long *value)
             return 0;
         /* 先判断再乘加，防止超过整数类型的最大值。 */
         if (*value > (ULLONG_MAX - digit) / base)
-            return 0;
+            return -1;
         *value = *value * base + digit;
     }
     return 1;
 }
 
-/* 读取原进制或目标进制，进制编号必须是 2～36 的十进制整数。 */
-int read_base(char prompt[], int *base)
+int parse_base(char text[], int *base)
 {
-    char text[INPUT_SIZE];
     unsigned long long value;
-    printf("%s", prompt);
-    if (read_line(text) != 1 || !parse_integer(text, 10, &value) ||
-        value < 2 || value > 36)
+    trim(text);
+    if (parse_integer(text, 10, &value) != 1 || value < 2 || value > 36)
         return 0;
     *base = (int)value;
     return 1;
+}
+
+int read_base(char prompt[], int *base)
+{
+    char text[INPUT_SIZE];
+    printf("%s", prompt);
+    return read_line(text) == 1 && parse_base(text, base);
 }
 
 /* 展示各数位的位权，再从高位向低位计算累计值。 */
@@ -124,25 +142,56 @@ void convert_integer(unsigned long long value, int base, char result[])
     puts("将余数从下往上读。");
 }
 
+/* 处理符号、检查数值并完成一次转换。 */
+int convert_number(char text[], int source, int target)
+{
+    char result[RESULT_SIZE];
+    char *number;
+    unsigned long long value;
+    int negative, status;
+
+    trim(text);
+    number = text;
+    negative = (number[0] == '-');
+    if (number[0] == '+' || number[0] == '-')
+        number++;
+    status = parse_integer(number, source, &value);
+    if (status == 0) {
+        puts("错误：空数值或含有原进制不允许的数字。");
+        return 0;
+    }
+    if (status == -1) {
+        puts("错误：数值超出无符号整数范围。");
+        return 0;
+    }
+    if (value == 0)
+        negative = 0;
+    if (negative)
+        puts("负数：先转换绝对值，最后在结果前加负号。");
+    show_expansion(number, source);
+    convert_integer(value, target, result);
+    printf("转换结果（%d 进制）：", target);
+    if (negative)
+        putchar('-');
+    puts(result);
+    return 1;
+}
+
 int main(void)
 {
-    char text[INPUT_SIZE], result[RESULT_SIZE];
-    unsigned long long value;
+    char text[INPUT_SIZE];
     int source, target;
 
-    puts("=== 任意进制整数转换步骤演示器 V3 ===");
+    puts("=== 任意进制整数转换步骤演示器 V4 ===");
     if (!read_base("请输入原进制（2～36）：", &source) ||
         !read_base("请输入目标进制（2～36）：", &target)) {
         puts("错误：进制必须是 2～36 的整数。");
         return 1;
     }
-    printf("请输入非负整数：");
-    if (read_line(text) != 1 || !parse_integer(text, source, &value)) {
-        puts("错误：数字无效或数值超出范围。");
+    printf("请输入整数（可带正负号）：");
+    if (read_line(text) != 1) {
+        puts("错误：输入为空、过长或已结束。");
         return 1;
     }
-    show_expansion(text, source);
-    convert_integer(value, target, result);
-    printf("转换结果（%d 进制）：%s\n", target, result);
-    return 0;
+    return convert_number(text, source, target) ? 0 : 1;
 }
