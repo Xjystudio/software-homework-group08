@@ -10,6 +10,9 @@
 
 const char DIGITS[] = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
+/* 0 为完整展示，1 为单步演示。每一轮重新选择。 */
+int step_mode = 0;
+
 /* 读取一行。返回 1 表示成功，0 表示输入结束，-1 表示输入过长。 */
 int read_line(char text[])
 {
@@ -91,6 +94,52 @@ int read_base(char prompt[], int *base)
     return read_line(text) == 1 && parse_base(text, base);
 }
 
+/* 选择演示方式，输入结束时返回 0。 */
+int choose_mode(void)
+{
+    char text[INPUT_SIZE];
+    int status;
+    while (1) {
+        printf("演示方式（1 完整展示，2 单步演示）：");
+        status = read_line(text);
+        if (status == 0)
+            return 0;
+        if (status == 1) {
+            trim(text);
+            if (strcmp(text, "1") == 0 || strcmp(text, "2") == 0) {
+                step_mode = (text[0] == '2');
+                return 1;
+            }
+        }
+        puts("请输入 1 或 2。");
+    }
+}
+
+/* 单步模式下，显示下一行之前等待回车。q 立即展示剩余步骤。 */
+void wait_step(void)
+{
+    char text[INPUT_SIZE];
+    int status;
+    while (step_mode) {
+        printf("[回车：下一步；q：展示剩余步骤] ");
+        status = read_line(text);
+        if (status == 0) {
+            step_mode = 0;
+            return;
+        }
+        if (status == 1) {
+            trim(text);
+            if (text[0] == '\0')
+                return;
+            if (strcmp(text, "q") == 0 || strcmp(text, "Q") == 0) {
+                step_mode = 0;
+                return;
+            }
+        }
+        puts("请输入回车或 q。");
+    }
+}
+
 /* 展示各数位的位权，再从高位向低位计算累计值。 */
 void show_expansion(char text[], int base)
 {
@@ -113,6 +162,7 @@ void show_expansion(char text[], int base)
     for (i = 0; i < len; i++) {
         digit = digit_value(text[i]);
         next = total * base + digit;
+        wait_step();
         printf("第 %d 步：%llu × %d + %d = %llu\n",
                i + 1, total, base, digit, next);
         total = next;
@@ -135,6 +185,7 @@ void convert_integer(unsigned long long value, int base, char result[])
     do {
         quotient = value / base;
         remainder[count] = value % base;
+        wait_step();
         printf("第 %d 步：%llu / %d = %llu，余 %d (%c)\n",
                count + 1, value, base, quotient,
                remainder[count], DIGITS[remainder[count]]);
@@ -173,6 +224,7 @@ void show_fraction_expansion(char fraction[], int base)
     puts("\n小数位权展开（以下各项相加即为小数的十进制值）：");
     for (i = 0; fraction[i] != '\0'; i++) {
         digit = digit_value(fraction[i]);
+        wait_step();
         printf("第 %d 步：%d × %d^(-%d) = %d/%d^%d\n",
                i + 1, digit, base, i + 1, digit, base, i + 1);
     }
@@ -197,13 +249,16 @@ void convert_fraction(char fraction[], int source, int target, char result[])
 {
     int len = (int)strlen(fraction);
     int count = 0, i, product, carry;
+    /* 同进制转换不丢失有效小数位。 */
+    int limit = source == target ? len : FRACTION_LIMIT;
 
     if (len > 0) {
         printf("\n%s：乘 %d 取整（小数部分）\n",
                target == 10 ? "第二阶段" : "第三阶段", target);
         puts("每次乘目标进制，取出整数位，保留剩余的原进制小数。");
     }
-    while (count < FRACTION_LIMIT && !fraction_is_zero(fraction)) {
+    while (count < limit && !fraction_is_zero(fraction)) {
+        wait_step();
         printf("第 %d 步：0.%s（%d 进制） × %d = ",
                count + 1, fraction, source, target);
         carry = 0;
@@ -260,6 +315,8 @@ int convert_number(char text[], int source, int target)
     }
     if (value == 0 && fraction[0] == '\0')
         negative = 0;
+    if (!choose_mode())
+        return -1;
     if (negative)
         puts("负数：先转换绝对值，最后在结果前加负号。");
     show_expansion(number, source);
@@ -281,18 +338,36 @@ int convert_number(char text[], int source, int target)
 int main(void)
 {
     char text[INPUT_SIZE];
-    int source, target;
+    int source, target, status;
 
-    puts("=== 任意进制转换步骤演示器 V5 ===");
-    if (!read_base("请输入原进制（2～36）：", &source) ||
-        !read_base("请输入目标进制（2～36）：", &target)) {
-        puts("错误：进制必须是 2～36 的整数。");
-        return 1;
+    puts("=== 任意进制转换步骤演示器 V6 ===");
+    puts("支持 2～36 进制、正负整数和小数；原进制处输入 q 退出。");
+    while (1) {
+        printf("\n请输入原进制（2～36，q 退出）：");
+        status = read_line(text);
+        if (status == 0)
+            break;
+        if (status == 1) {
+            trim(text);
+            if (strcmp(text, "q") == 0 || strcmp(text, "Q") == 0)
+                break;
+        }
+        if (status != 1 || !parse_base(text, &source) ||
+            !read_base("请输入目标进制（2～36）：", &target)) {
+            puts("错误：进制必须是 2～36 的整数。");
+            continue;
+        }
+        printf("请输入数值（可带正负号和小数点）：");
+        status = read_line(text);
+        if (status == 0)
+            break;
+        if (status == -1) {
+            puts("错误：输入过长。");
+            continue;
+        }
+        if (convert_number(text, source, target) == -1)
+            break;
     }
-    printf("请输入数值（可带正负号和小数点）：");
-    if (read_line(text) != 1) {
-        puts("错误：输入为空、过长或已结束。");
-        return 1;
-    }
-    return convert_number(text, source, target) ? 0 : 1;
+    puts("演示结束。");
+    return 0;
 }
