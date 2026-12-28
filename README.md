@@ -6,6 +6,9 @@
 
 项目包含两个实现版本：[C 语言版 `main.c`](main.c) 和 [网页版 `index.html`](index.html)。两版采用一致的核心转换算法，分别通过终端和浏览器展示计算过程。
 
+- Gitee 仓库：[xjystudio/software-homework-group08](https://gitee.com/xjystudio/software-homework-group08)
+- GitHub 仓库：[Xjystudio/software-homework-group08](https://github.com/Xjystudio/software-homework-group08)
+
 ## 一、功能介绍
 
 | 功能 | C 语言版 | 网页版 |
@@ -214,13 +217,21 @@ software-homework-group08/
 ├── README.md                  # 项目总说明
 ├── README.en.md               # 英文说明模板
 ├── docs/
-│   └── project-intro.md       # 项目简介
+│   ├── project-intro.md       # 项目简介
+│   ├── requirements-design.md # 项目需求与设计
+│   ├── git-collaboration.md   # Git 协作记录
+│   ├── ai-usage-log.md         # AI 使用日志
+│   └── test-record.md         # 测试记录
 ├── menmbers/
 │   └── member-list.md         # 小组成员与分工
 └── LICENSE                    # MIT 开源许可证
 ```
 
 - [项目简介](docs/project-intro.md)
+- [项目需求与设计文档](docs/requirements-design.md)
+- [Git 协作记录](docs/git-collaboration.md)
+- [AI 辅助开发使用日志](docs/ai-usage-log.md)
+- [测试记录](docs/test-record.md)
 - [成员分工](menmbers/member-list.md)
 
 ## 八、测试情况
