@@ -220,6 +220,7 @@ software-homework-group08/
 │   ├── project-intro.md       # 项目简介
 │   ├── requirements-design.md # 项目需求与设计
 │   ├── git-collaboration.md   # Git 协作记录
+│   ├── git-conflict-resolution.md  # Git 冲突处理记录
 │   ├── ai-usage-log.md         # AI 使用日志
 │   └── test-record.md         # 测试记录
 ├── menmbers/
@@ -230,6 +231,7 @@ software-homework-group08/
 - [项目简介](docs/project-intro.md)
 - [项目需求与设计文档](docs/requirements-design.md)
 - [Git 协作记录](docs/git-collaboration.md)
+- [Git 合并冲突处理记录](docs/git-conflict-resolution.md)
 - [AI 辅助开发使用日志](docs/ai-usage-log.md)
 - [测试记录](docs/test-record.md)
 - [成员分工](menmbers/member-list.md)

@@ -1,0 +1,13 @@
+$ git rev-parse 7987787:index.html 7987787^2:index.html 7987787^1:index.html
+69a92d9553ffb1803fbf314c6fcb292db272f72a
+69a92d9553ffb1803fbf314c6fcb292db272f72a
+ed8cf92209685a78ef9f62f6a37ada66615d0867
+[exit: 0]
+
+$ git diff --exit-code 7987787^2 7987787 -- index.html
+
+[exit: 0]
+
+$ git diff --exit-code 7987787^2 7987787 --stat
+
+[exit: 0]

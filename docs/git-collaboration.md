@@ -49,3 +49,7 @@ V5 提交时曾出现一个不含文件变化的重复空提交，经人工授�
 ![实际提交记录](evidence/git-history.png)
 
 ![远程归档分支](evidence/git-branches.png)
+
+## 6. Git 合并冲突处理
+
+跨仓库同步时，GitHub 与 Gitee 的 `index.html` 产生真实内容冲突，合并提交为 `7987787`。完整冲突重现、解决结果、实际命令输出及双父提交历史见 [Git 协作与合并冲突处理记录](git-conflict-resolution.md)。
