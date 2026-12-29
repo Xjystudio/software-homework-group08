@@ -1,0 +1,68 @@
+commit 7987787f1b45bc27b8225a715a9eecf3ea5d28e8
+Merge: 3f2f355 6ee0676
+Author: 谢佳宇 <xiejiayu55@outlook.com>
+
+    merge: 同步 Gitee 项目最新版本
+
+diff --git a/index.html b/index.html
+remerge CONFLICT (content): Merge conflict in index.html
+index 276d82f..69a92d9 100644
+--- a/index.html
++++ b/index.html
+@@ -13,13 +13,10 @@ html{scrollbar-gutter:stable}
+ tr.enter{animation:revealStep .72s cubic-bezier(.22,.65,.34,1) both}
+ .chips b.enter{animation:revealStep .42s .32s ease-out both}
+ }
+-<<<<<<< 3f2f355 (Update index.html)
+-=======
+ 
+ [hidden]{display:none!important}.mode-controls{display:flex;align-items:center;gap:3px;background:#f5f7fb;padding:3px;border-radius:9px}.mode-controls button{height:30px;border:0;background:transparent;color:var(--muted);font-size:13px;padding:0 10px;border-radius:7px}.mode-controls button[aria-pressed="true"]{background:white;color:var(--blue);box-shadow:0 1px 5px #233c7912}.phase-panel{scroll-margin-top:16px;min-width:0}.phase-panel+.phase-panel{margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}.phase-title{margin:0 0 10px;font-size:16px;color:#536280;font-weight:600}.work{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}.table{min-width:0}.formula-label{color:#64728d;font-size:13px;margin-top:12px}.formula{font:14px/1.7 ui-monospace,Consolas,monospace;margin:6px 0 12px;max-height:110px;overflow:auto;overflow-wrap:anywhere;background:#fff;border:1px solid #e4e9f4;border-radius:8px;padding:10px;color:#263c68}.result-note{position:relative;color:#516695;margin-top:6px;font-size:13px}.result-note:empty{display:none}.answer #out.pending{font:600 23px/1.4 "Segoe UI","PingFang SC","Microsoft Yahei",sans-serif;color:#516695}.phase-panel aside .conclusion{overflow-wrap:anywhere}.heading{flex-wrap:wrap}.controls{flex-wrap:wrap}.controls #count{white-space:nowrap}
+ @media(max-width:900px){.work{grid-template-columns:minmax(0,1fr)}}
+ @media(max-width:650px){.mode-controls{margin-left:auto}.mode-controls button{font-size:12px;padding:0 7px}.phase-panel+.phase-panel{margin-top:16px;padding-top:13px}.phase-title{font-size:15px}.formula{max-height:105px;font-size:13px}.answer #out.pending{font-size:19px}}
+->>>>>>> 6ee0676 (docs: 完善项目 README 与算法使用说明)
+ </style>
+ <main>
+ <header><svg id="logo" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#305de7" stroke="none"/><path d="M9 15 20 9l11 6-11 6zM9 20l11 6 11-6M9 25l11 6 11-6" stroke="white" stroke-width="2.4"/></svg><h1>进位制转换演示器</h1><button class="flat" id="help"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/></svg>使用说明</button></header>
+@@ -47,37 +44,6 @@ function digitValue(char) {
+     if (char >= 'a' && char <= 'z') return char.charCodeAt(0) - 97 + 10;
+     return -1;
+ }
+-<<<<<<< 3f2f355 (Update index.html)
+-function render(animate=false){
+- let p=phases.findLast(t=>pos>t.start),j=pos-p.start,done=j===p.rows.length
+- $('nav').innerHTML=phases.map((t,k)=>'<button class="'+(t===p?'active':'')+'">'+(phases.length>1?(k+1)+'. ':'')+t.name+'</button>').join('')
+- document.querySelectorAll('nav button').forEach((el,k)=>el.onclick=()=>go(phases[k].start+phases[k].rows.length))
+- $('thead').innerHTML='<tr>'+['步骤',...p.head].map(h=>'<th>'+h+'</th>').join('')+'</tr>'
+- let list=p.rows.slice(0,j)
+- $('tbody').innerHTML=list.map(([x,y,z,c],k)=>'<tr class="'+(k===j-1&&(!done||timer)?'current':'')+'"><td>'+(k+1)+'</td><td>'+x+'</td><td>'+y+'</td><td>'+z+(c&&c!==z?' → '+c:'')+'</td></tr>').join('')
+- if(animate)$('tbody tr:last-child').classList.add('enter')
+- $('.table').scrollTop=animate||timer||!done?$('.table').scrollHeight:0
+- $('#method').textContent=p.title;$('#hint').textContent=(answer.startsWith('-')?'先算绝对值，最后加负号。':'')+p.hint
+- let chips=list.map(row=>row[3]).filter(Boolean)
+- if(p.name==='除基取余')chips.reverse()
+- $('.chips').innerHTML=chips.map((v,k)=>'<b class="'+(!done&&k===(p.name==='除基取余'?0:j-1)?'new':'')+'">'+v+'</b>').join('')
+- if(animate&&chips.length)$(p.name==='除基取余'?'.chips b:first-child':'.chips b:last-child').classList.add('enter')
+- $('#conclusion').textContent=done?p.end:chips.length?'已得到 '+j+' 位':'当前累计和 = '+list.at(-1)[2]
+- $('#count').textContent=pos+' / '+total
+- $('#prev').disabled=pos===1;$('#next').disabled=pos===total
+- $('#play').innerHTML='<svg viewBox="0 0 24 24" fill="currentColor" style="fill:currentColor"><path d="'+(timer?'M6 4h3v16H6zM15 4h3v16h-3z':'M6 4l13 8-13 8z')+'"/></svg>'+(timer?'暂停':'播放')
+-}
+-function go(k,animate=false){fresh=false;stop();pos=k;render(animate)}
+-$('#prev').onclick=()=>go(pos-1);$('#next').onclick=()=>go(pos+1,true)
+-$('#play').onclick=()=>{if(timer)return go(pos);const restart=pos===total||fresh;if(restart)pos=1;fresh=false
+- timer=setInterval(()=>{if(pos<total)pos++;if(pos===total)stop();render(true)},1450);render(restart)}
+-$('form').onsubmit=e=>{e.preventDefault();convert()}
+-num.oninput=()=>clearView();src.onchange=dst.onchange=convert
+-$('#swap').onclick=()=>{if(valid){if(answer.includes('…')||answer.replace(/[-.]/g,'').length>64){$('#error').textContent='结果被截断或超过 64 位，无法直接交换。请手动选择进制并输入数值。';return}num.value=answer;}[src.value,dst.value]=[dst.value,src.value];convert()}
+-$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(answer);$('#copy').textContent='已复制';setTimeout(()=>$('#copy').innerHTML=icon,1400)}catch{let r=document.createRange();r.selectNodeContents($('#out').firstChild);getSelection().removeAllRanges();getSelection().addRange(r)}}
+-convert()
+-</script></html>
+-=======
+ 
+ function inputLength(text) {
+     return new TextEncoder().encode(text).length;
+@@ -528,4 +494,3 @@ $('#copy').onclick = async () => {
+ convert();
+ </script>
+ </html>
+->>>>>>> 6ee0676 (docs: 完善项目 README 与算法使用说明)

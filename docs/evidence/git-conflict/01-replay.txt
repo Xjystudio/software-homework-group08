@@ -1,0 +1,9 @@
+$ git merge-tree --write-tree 7987787^1 7987787^2
+bf772464f5f3ebc3d4b994a907daa101bcf143af
+100644 994cc877c43926f59fb4cd6522208a3f5fd5711f 1	index.html
+100644 ed8cf92209685a78ef9f62f6a37ada66615d0867 2	index.html
+100644 69a92d9553ffb1803fbf314c6fcb292db272f72a 3	index.html
+
+Auto-merging index.html
+CONFLICT (content): Merge conflict in index.html
+[exit: 1]

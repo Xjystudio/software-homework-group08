@@ -1,0 +1,7 @@
+$ git merge-tree --write-tree c54f830^1 c54f830^2
+224b3604776fbf7d358fbc727de673c62be8c694
+[exit: 0]
+
+$ git rev-parse c54f830^{tree}
+224b3604776fbf7d358fbc727de673c62be8c694
+[exit: 0]

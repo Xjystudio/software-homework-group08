@@ -1,0 +1,24 @@
+$ git log --graph --oneline --decorate -12 7987787 c54f830
+*   c54f830 (HEAD -> submission-merge, origin/master, origin/HEAD) merge: 合并课程大作业结项文档
+|\  
+| * 1ca9c9c (origin/docs/final-submission, docs/final-submission) docs: 补充实际运行和 Git 协作截图
+| * c142b6b docs: 补充结项需求设计、协作和 AI 使用记录
+|/  
+| *   7987787 (github-sync) merge: 同步 Gitee 项目最新版本
+| |\  
+| |/  
+|/|   
+* | 6ee0676 (web-align) docs: 完善项目 README 与算法使用说明
+* | 0925dad feat: 统一网页端与 C 程序的转换演示
+* | db6a0ed (origin/archive/v6-hezongyi, group08-reviewed) feat: 增加单步演示和连续转换并优化精度
+* | 9b8efc0 (origin/archive/v5-duziying) feat: 支持小数转换及乘基取整演示
+* | 82b138a (origin/archive/v4-wangwenli) fix: 支持正负整数并完善输入校验
+* | 46f4b16 (origin/archive/v3-xiejiayu) feat: 实现任意进制整数互转与位权展开
+* | d21e300 (origin/archive/v2-wangjingjing) feat: 支持十进制转任意目标进制
+* | d7f81cb (origin/archive/v1-fanzhenghao) feat: 实现十进制转二进制步骤演示
+[exit: 0]
+
+$ git show -s --format=%h %p %s 7987787 c54f830
+7987787 3f2f355 6ee0676 merge: 同步 Gitee 项目最新版本
+c54f830 6ee0676 1ca9c9c merge: 合并课程大作业结项文档
+[exit: 0]
